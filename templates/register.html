@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Your Account | IPL 2027{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* REGISTER PAGE BACKGROUND */
+
+body:has(.register-page) {
+    background:
+        linear-gradient(
+            rgba(4, 20, 30, 0.78),
+            rgba(4, 30, 24, 0.88)
+        ),
+        url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* MAIN CONTAINER */
+
+.register-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* REGISTER CARD */
+
+.register-card {
+    width: 100%;
+    max-width: 470px;
+    background: rgba(255,255,255,0.97);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    border-top: 6px solid #ffc83d;
+}
+
+.register-card h1 {
+    text-align: center;
+    color: #16804b;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+.register-card label {
+    display: block;
+    color: #24543a;
+    font-weight: bold;
+    margin-bottom: 8px;
+    margin-top: 18px;
+}
+
+.register-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #c5d9ca;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    background: #f5faf6;
+    color: #263b32;
+}
+
+.register-card input:focus {
+    outline: none;
+    border-color: #26945b;
+    box-shadow: 0 0 6px rgba(38,148,91,0.25);
+}
+
+/* REGISTER BUTTON */
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 8px;
+    background: #26945b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #176b40;
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.register-login {
+    text-align: center;
+    margin-top: 22px;
+    color: #666;
+}
+
+.register-login a {
+    color: #16804b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    .register-card {
+        padding: 25px;
+    }
+
+    .register-card h1 {
+        font-size: 25px;
+    }
+}
+
+</style>
+
+<section class="register-page">
+
+    <div class="register-card">
+
+        <h1>🏏 Create Your Account</h1>
+
+        <p class="register-subtitle">
+            Join the IPL Match Management System
+        </p>
+
+        <form action="/register" method="POST">
+
+            <label>Username:</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label>Email:</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password:</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create your password"
+                required
+            >
+
+            <button type="submit" class="register-btn">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <div class="register-login">
+            Already have an account?
+            <a href="/login">Login Here</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

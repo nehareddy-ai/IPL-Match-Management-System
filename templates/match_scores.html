@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}IPL Match Scores{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <h1>IPL Match Score Management</h1>
+
+    <h3>Match Number: {{ match.match_number }}</h3>
+
+    <p>Season: {{ match.season }}</p>
+    <p>Venue: {{ match.venue }}</p>
+
+    <hr>
+
+    <h2>Enter Innings Score</h2>
+
+    <form action="/scores/{{ match.id }}" method="POST">
+
+        <label>Innings Number:</label>
+        <select name="innings_number" required>
+            <option value="1">First Innings</option>
+            <option value="2">Second Innings</option>
+        </select>
+
+        <br><br>
+
+        <label>Batting Team:</label>
+        <select name="batting_team_id" required>
+            {% for team in teams %}
+            <option value="{{ team.id }}">
+                {{ team.team_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Total Runs:</label>
+        <input type="number" name="total_runs" min="0" required>
+
+        <br><br>
+
+        <label>Wickets:</label>
+        <input type="number" name="wickets" min="0" max="10" required>
+
+        <br><br>
+
+        <label>Overs:</label>
+        <input type="number" name="overs" min="0" max="20" step="0.1" required>
+
+        <br><br>
+
+        <label>Extras:</label>
+        <input type="number" name="extras" min="0" value="0">
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Save Score
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Saved Innings Scores</h2>
+
+    {% for score in scores %}
+
+    <div class="card">
+
+        <h3>Innings {{ score.innings_number }}</h3>
+
+        <p>Runs: {{ score.total_runs }}</p>
+        <p>Wickets: {{ score.wickets }}</p>
+        <p>Overs: {{ score.overs }}</p>
+        <p>Extras: {{ score.extras }}</p>
+
+    </div>
+
+    {% else %}
+
+    <p>No scores added yet.</p>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="/matches" class="btn">Back to Matches</a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+  .login-page { background: linear-gradient(#050b2e, #1c2f7c); padding: 50px 16px 70px; min-height: 65vh; }
+  .login-page form { max-width: 440px; margin: 0 auto; padding: 34px; background: #fff; color: #0a1433; border-top: 10px solid #ffc83d; border-radius: 14px; }
+  .login-page h1 { margin: 0 0 24px; text-align: center; font-size: 40px; }
+  .login-page input { border: 2px solid #ccd3ea; border-radius: 8px; }
+  .login-page input:focus { border-color: #1c2f7c; outline: 3px solid #ffc83d; }
+  .login-page button { width: 100%; }
+  .login-page .register { text-align: center; }
+  .login-page a { color: #1c2f7c; font-weight: bold; }
+  .login-page .error { color: #d91f3c; text-align: center; }
+</style>
+
+<section class="login-page">
+  <form action="/login" method="POST">
+    <h1>🏏 IPL Login</h1>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+    <button type="submit">Login</button>
+
+    <p class="register">New user? <a href="/register">Register here</a></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,585 @@
+
+/* ==========================================
+   IPL 2027 - COMPLETE HOME PAGE DESIGN
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* HERO / STADIUM BACKGROUND */
+
+.home-hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 8%;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.88),
+            rgba(5, 13, 36, 0.50)
+        ),
+        url("https://images.unsplash.com/photo-1750716413756-b66624b64ce4?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.home-hero-content {
+    max-width: 750px;
+    width: 100%;
+    text-align: center;
+    animation: heroFade 1.2s ease;
+}
+
+.season-label {
+    display: inline-block;
+    color: #ffc83d;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+    padding: 10px 22px;
+    border: 1px solid rgba(255, 200, 61, 0.6);
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.home-hero h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 18px;
+    text-shadow: 2px 4px 12px rgba(0,0,0,0.5);
+}
+
+.home-hero h1 span {
+    color: #ffc83d;
+}
+
+.home-hero h2 {
+    font-size: 23px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.home-hero p {
+    color: #e0e5f0;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gold-btn,
+.outline-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.gold-btn {
+    background: #ffc83d;
+    color: #07152e;
+    box-shadow: 0 5px 15px rgba(255, 200, 61, 0.25);
+}
+
+.outline-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.gold-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.outline-btn:hover {
+    background: #ffc83d;
+    color: #07152e;
+    border-color: #ffc83d;
+    transform: translateY(-4px);
+}
+
+/* HERO ANIMATION */
+
+@keyframes heroFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
+
+.home-welcome {
+    text-align: center;
+    padding: 70px 20px 45px;
+    background: #f4f6fb;
+    color: #102047;
+}
+
+.small-heading {
+    color: #c18a13;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.home-welcome h2 {
+    font-size: clamp(23px, 4vw, 34px);
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.home-welcome p {
+    color: #596579;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* ==========================================
+   FEATURE CARDS
+========================================== */
+
+.home-features {
+    background: #f4f6fb;
+    padding: 35px 6% 75px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.home-feature-card {
+    background: white;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 14px;
+    border-bottom: 4px solid #e6ae32;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: all 0.35s ease;
+}
+
+.home-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.home-feature-card:hover .feature-icon {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.home-feature-card h3 {
+    color: #102047;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.home-feature-card p {
+    color: #687386;
+    line-height: 1.7;
+    min-height: 55px;
+    margin-bottom: 18px;
+}
+
+.home-feature-card a {
+    color: #b47c08;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-feature-card a:hover {
+    color: #102047;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   IPL HIGHLIGHT STRIP
+========================================== */
+
+.home-highlight {
+    padding: 35px 6%;
+    background: #ffc83d;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.highlight-item h3 {
+    font-size: 28px;
+    color: #102047;
+    margin-bottom: 8px;
+}
+
+.highlight-item p {
+    color: #25324b;
+    font-weight: 600;
+}
+
+/* ==========================================
+   BOTTOM BANNER
+========================================== */
+
+.home-bottom-banner {
+    margin: 0;
+    padding: 65px 20px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(5, 13, 36, 0.94),
+            rgba(5, 13, 36, 0.94)
+        ),
+        url("https://images.unsplash.com/photo-1531415074968-036ba1b575da");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.home-bottom-banner h2 {
+    color: #ffc83d;
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.home-bottom-banner p {
+    margin-bottom: 25px;
+    color: #d5dceb;
+    line-height: 1.7;
+}
+
+.home-bottom-banner a {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #ffc83d;
+    color: #102047;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.home-bottom-banner a:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   PLAYERS PAGE - FULL BACKGROUND
+========================================== */
+
+body:has(.players-page) {
+    background:
+        linear-gradient(
+            rgba(3, 12, 35, 0.65),
+            rgba(3, 12, 35, 0.80)
+        ),
+        url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.players-page {
+    background: transparent !important;
+    min-height: 100vh;
+    padding: 45px 20px;
+}
+
+.players-page > h1 {
+    text-align: center;
+    color: #ffc83d;
+    font-size: 36px;
+    text-shadow: 2px 3px 8px black;
+}
+
+.players-subtitle {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.add-player-link {
+    text-align: center;
+    margin: 25px;
+}
+
+/* ==========================================
+   TEAM-WISE PLAYERS SECTION
+========================================== */
+
+.team-player-section {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: 15px;
+    max-width: 1200px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.team-player-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.team-player-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.team-player-heading h2 {
+    color: #102047;
+    margin: 0;
+    font-size: 25px;
+}
+
+.team-player-heading p {
+    color: #596579;
+    margin-top: 7px;
+}
+
+/* ==========================================
+   PLAYER CARDS
+========================================== */
+
+.team-players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.team-player-card {
+    background: white;
+    border: 1px solid #e5e8ef;
+    border-left: 5px solid #ffc83d;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    transition: 0.3s ease;
+}
+
+.team-player-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.20);
+}
+
+.team-player-card h3 {
+    color: #d91f3c;
+    margin-bottom: 15px;
+}
+
+.team-player-card p {
+    margin: 9px 0;
+    color: #596579;
+}
+
+/* DELETE PLAYER BUTTON */
+
+.delete-player-btn {
+    background: #d91f3c;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.delete-player-btn:hover {
+    background: #a9152c;
+}
+
+.no-players {
+    color: #555;
+    padding: 15px;
+}
+
+/* ==========================================
+   PLAYERS PAGE - OPTIONAL TEAM FILTER
+========================================== */
+
+.team-filter {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.team-filter h2 {
+    color: #ffc83d;
+    margin-bottom: 18px;
+}
+
+.team-filter select {
+    padding: 12px;
+    width: 280px;
+    max-width: 100%;
+    border: 1px solid #ccd2df;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.player-card {
+    background: white;
+    color: #10204b;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.20);
+}
+
+.player-card h3 {
+    color: #d91f3c;
+    margin-bottom: 15px;
+}
+
+.player-card p {
+    margin: 8px 0;
+    color: #596579;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .home-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-hero {
+        min-height: 520px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 550px) {
+
+    .home-features {
+        grid-template-columns: 1fr;
+        padding: 25px 6% 50px;
+    }
+
+    .home-highlight {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .home-hero {
+        min-height: 450px;
+        padding: 40px 6%;
+    }
+
+    .home-hero h1 {
+        font-size: 45px;
+    }
+
+    .home-hero h2 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .home-hero p {
+        font-size: 15px;
+    }
+
+    .home-welcome h2 {
+        font-size: 23px;
+    }
+
+    .season-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .gold-btn,
+    .outline-btn {
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+
+    .players-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .players-page {
+        padding: 35px 12px;
+        background-attachment: scroll;
+    }
+
+    .players-page > h1 {
+        font-size: 29px;
+    }
+
+    .team-player-section {
+        padding: 18px;
+    }
+
+    .team-player-heading {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .team-players-grid {
+        grid-template-columns: 1fr;
+    }
+}

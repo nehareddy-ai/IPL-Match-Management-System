@@ -1,0 +1,253 @@
+
+{% extends "base.html" %}
+
+{% block title %}IPL Players{% endblock %}
+
+{% block content %}
+
+<section class="container players-page">
+
+    <h1>🏏 IPL 2027 Players</h1>
+
+    <!-- ADD PLAYER BUTTON -->
+
+    <div class="players-page-actions">
+
+        <a href="/players/add" class="add-player-btn">
+            🏏 ADD IPL PLAYER
+        </a>
+
+    </div>
+
+    <!-- TEAM-WISE PLAYERS -->
+
+    {% for team in teams %}
+
+    <div class="team-player-section">
+
+        <div class="team-player-heading">
+
+            {% if team.logo %}
+
+            <img src="{{ team.logo }}"
+                 alt="{{ team.team_name }}"
+                 class="team-player-logo">
+
+            {% endif %}
+
+            <div>
+
+                <h2>{{ team.team_name }}</h2>
+
+                <p>{{ team.short_name }} | {{ team.city }}</p>
+
+            </div>
+
+        </div>
+
+        <div class="team-players-grid">
+
+            {% set team_players = players | selectattr("team_id", "equalto", team.id) | list %}
+
+            {% if team_players %}
+
+                {% for player in team_players %}
+
+                <div class="team-player-card">
+
+                    <h3>{{ player.player_name }}</h3>
+
+                    <p>
+                        <strong>Age:</strong> {{ player.age }}
+                    </p>
+
+                    <p>
+                        <strong>Role:</strong> {{ player.player_role }}
+                    </p>
+
+                    <p>
+                        <strong>Nationality:</strong> {{ player.nationality }}
+                    </p>
+
+                    <form action="/players/{{ player.id }}/delete"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this player?');">
+
+                        <button type="submit" class="delete-player-btn">
+                            DELETE PLAYER
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-players">
+                    No players added for {{ team.team_name }} yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<style>
+
+/* PLAYERS PAGE */
+
+.players-page {
+    padding: 45px 20px;
+    min-height: 100vh;
+}
+
+.players-page > h1 {
+    text-align: center;
+    color: #ffc83d;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+/* ADD PLAYER BUTTON */
+
+.players-page-actions {
+    text-align: center;
+    margin: 25px 0 35px;
+}
+
+.add-player-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ffc83d;
+    color: #102047;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.add-player-btn:hover {
+    background: #e5a900;
+    transform: translateY(-3px);
+}
+
+/* TEAM SECTION */
+
+.team-player-section {
+    background: rgba(255,255,255,0.96);
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+}
+
+/* TEAM HEADING */
+
+.team-player-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.team-player-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.team-player-heading h2 {
+    color: #102047;
+    margin: 0;
+    font-size: 25px;
+}
+
+.team-player-heading p {
+    color: #777;
+    margin-top: 7px;
+}
+
+/* PLAYERS GRID */
+
+.team-players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* PLAYER CARD */
+
+.team-player-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #ffc83d;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.team-player-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-player-card h3 {
+    color: #d91f3c;
+    margin-bottom: 15px;
+}
+
+.team-player-card p {
+    color: #555;
+    margin: 9px 0;
+}
+
+/* DELETE BUTTON */
+
+.delete-player-btn {
+    background: #d91f3c;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.delete-player-btn:hover {
+    background: #a9152c;
+}
+
+/* EMPTY MESSAGE */
+
+.no-players {
+    color: #777;
+    padding: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width:550px) {
+
+    .team-player-heading {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .players-page > h1 {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

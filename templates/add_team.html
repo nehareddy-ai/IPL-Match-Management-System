@@ -1,0 +1,208 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add IPL Team{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ADD TEAM BACKGROUND */
+
+    .add-team-page {
+        min-height: 750px;
+        padding: 60px 20px;
+
+        background:
+            linear-gradient(
+                rgba(5, 13, 36, 0.82),
+                rgba(5, 13, 36, 0.88)
+            ),
+            url("https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=2000&q=85");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    /* FORM CARD */
+
+    .add-team-card {
+        max-width: 650px;
+        margin: auto;
+        padding: 35px;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 15px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .add-team-card h1 {
+        text-align: center;
+        color: #102047;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .team-subtitle {
+        text-align: center;
+        color: #687386;
+        margin-bottom: 25px;
+    }
+
+    .team-photo {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    /* FORM INPUTS */
+
+    .add-team-card label {
+        display: block;
+        color: #102047;
+        font-weight: bold;
+        margin: 15px 0 7px;
+    }
+
+    .add-team-card input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccd2df;
+        border-radius: 6px;
+        font-size: 15px;
+        background: white;
+    }
+
+    .add-team-card input:focus {
+        outline: none;
+        border-color: #e6ae32;
+        box-shadow: 0 0 5px rgba(230, 174, 50, 0.4);
+    }
+
+    /* BUTTONS */
+
+    .team-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .save-team-btn,
+    .back-team-btn {
+        flex: 1;
+        padding: 14px;
+        text-align: center;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .save-team-btn {
+        background: #ffc83d;
+        color: #102047;
+    }
+
+    .back-team-btn {
+        background: #102047;
+        color: white;
+    }
+
+    .save-team-btn:hover {
+        background: #e5ae28;
+    }
+
+    .back-team-btn:hover {
+        background: #263d70;
+    }
+
+    @media (max-width: 550px) {
+        .add-team-card {
+            padding: 22px;
+        }
+
+        .team-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<section class="add-team-page">
+
+    <div class="add-team-card">
+
+        <h1>🏏 Add New IPL Team</h1>
+
+        <p class="team-subtitle">
+            Register a new team in IPL 2027
+        </p>
+
+        <img
+            src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=85"
+            alt="IPL Cricket Stadium"
+            class="team-photo"
+        >
+
+        <form action="/teams/add" method="POST">
+
+            <label>Team Name:</label>
+            <input
+                type="text"
+                name="team_name"
+                placeholder="Enter team name"
+                required
+            >
+
+            <label>Short Name:</label>
+            <input
+                type="text"
+                name="short_name"
+                placeholder="Example: CSK"
+                maxlength="10"
+                required
+            >
+
+            <label>City:</label>
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city"
+            >
+
+            <label>Captain:</label>
+            <input
+                type="text"
+                name="captain"
+                placeholder="Enter captain name"
+            >
+
+            <label>Team Photo URL:</label>
+            <input
+                type="url"
+                name="logo"
+                placeholder="Paste team logo URL"
+            >
+
+            <div class="team-buttons">
+
+                <button type="submit" class="save-team-btn">
+                    SAVE TEAM
+                </button>
+
+                <a href="/teams" class="back-team-btn">
+                    BACK TO TEAMS
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

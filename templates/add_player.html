@@ -1,0 +1,236 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add IPL Player{% endblock %}
+
+{% block content %}
+
+<style>
+.player-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.player-card {
+    background: white;
+    color: #10204b;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+}
+
+.player-card h1 {
+    text-align: center;
+}
+
+.player-card label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.player-card input,
+.player-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: #ffc83d;
+    color: #10204b;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-btn {
+    background: #10245b;
+    color: white;
+}
+
+.team-filter {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.team-filter select {
+    padding: 12px;
+    width: 280px;
+    max-width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.player-item {
+    background: white;
+    color: #10204b;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.player-item h3 {
+    color: #d91f3c;
+}
+</style>
+
+<section class="player-container">
+
+    <div class="player-card">
+
+        <h1>🏏 Add New IPL Player</h1>
+        <p>Enter player details below.</p>
+
+        {% if teams %}
+
+        <form action="/players/add" method="POST">
+
+            <label>Select Team:</label>
+            <select name="team_id" required>
+                <option value="">Select Team</option>
+
+                {% for team in teams %}
+                <option value="{{ team.id }}">
+                    {{ team.team_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Player Name:</label>
+            <input type="text"
+                   name="player_name"
+                   placeholder="Enter player name"
+                   required>
+
+            <label>Age:</label>
+            <input type="number"
+                   name="age"
+                   placeholder="Enter age"
+                   min="1"
+                   required>
+
+            <label>Player Role:</label>
+            <select name="player_role" required>
+                <option value="">Select Role</option>
+                <option value="Batsman">Batsman</option>
+                <option value="Bowler">Bowler</option>
+                <option value="All-Rounder">All-Rounder</option>
+                <option value="Wicket-Keeper">Wicket-Keeper</option>
+            </select>
+
+            <label>Nationality:</label>
+            <input type="text"
+                   name="nationality"
+                   placeholder="Enter nationality"
+                   required>
+
+            <button type="submit" class="btn">
+                SAVE PLAYER
+            </button>
+
+            <a href="/players" class="btn back-btn">
+                BACK
+            </a>
+
+        </form>
+
+        {% else %}
+
+        <p>Please add a team first.</p>
+        <a href="/teams/add" class="btn">ADD TEAM</a>
+
+        {% endif %}
+
+    </div>
+
+    {% if players %}
+
+    <div class="player-card">
+
+        <h1>🏏 IPL Team Players</h1>
+
+        <div class="team-filter">
+
+            <h2>Filter Players by Team</h2>
+
+            <select id="teamFilter" onchange="filterPlayers()">
+                <option value="all">All IPL Teams</option>
+
+                {% for team in teams %}
+                <option value="{{ team.id }}">
+                    {{ team.team_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="players-grid">
+
+            {% for player in players %}
+
+            <div class="player-item"
+                 data-team="{{ player.team_id }}">
+
+                <h3>{{ player.player_name }}</h3>
+
+                <p><b>Age:</b> {{ player.age }}</p>
+                <p><b>Role:</b> {{ player.player_role }}</p>
+                <p><b>Nationality:</b> {{ player.nationality }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<script>
+function filterPlayers() {
+
+    const selectedTeam =
+        document.getElementById("teamFilter").value;
+
+    const cards =
+        document.querySelectorAll(".player-item");
+
+    cards.forEach(card => {
+
+        if (
+            selectedTeam === "all" ||
+            card.dataset.team === selectedTeam
+        ) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+</script>
+
+{% endblock %}

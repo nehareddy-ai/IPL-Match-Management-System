@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}IPL Points Table{% endblock %}
+
+{% block content %}
+<style>
+  .points-page { background: linear-gradient(#050b2e, #1c2f7c); color: #fff; text-align: center; padding: 30px 4% 50px; min-height: 65vh; }
+  .points-page h1 { color: #ffc83d; margin: 0 0 8px; }
+  .table-box { overflow-x: auto; }
+  .points-page table { width: 100%; margin: 24px 0; border-collapse: collapse; background: #fff; color: #0a1433; }
+  .points-page th { background: #ffc83d; color: #0a1433; padding: 18px; border: 0; text-align: center; }
+  .points-page td { padding: 18px; border: 0; border-bottom: 1px solid #dde; text-align: center; font-weight: bold; }
+  .points-page tr.top td { background: #e3f6e8; }
+  .points-page tr.top td:first-child { border-left: 8px solid #1f9d55; }
+  .points-page td.pts { font-size: 28px; color: #d91f3c; }
+</style>
+
+<section class="points-page">
+  <h1>IPL 2027 Points Table</h1>
+  <p>Team standings based on completed matches. Green rows are the top 4.</p>
+
+  <div class="table-box">
+    <table>
+      <tr>
+        <th>Position</th>
+        <th>Team Name</th>
+        <th>Played</th>
+        <th>Won</th>
+        <th>Lost</th>
+        <th>No Result</th>
+        <th>Points</th>
+      </tr>
+
+      {% for team in points_data %}
+      <tr class="{{ 'top' if loop.index <= 4 else '' }}">
+        <td>{{ loop.index }}</td>
+        <td>{{ team.team_name }}</td>
+        <td>{{ team.played }}</td>
+        <td>{{ team.wins }}</td>
+        <td>{{ team.losses }}</td>
+        <td>{{ team.no_results }}</td>
+        <td class="pts">{{ team.points }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7">No teams available.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% endblock %}

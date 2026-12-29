@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}IPL Teams{% endblock %}
+
+{% block content %}
+<style>
+  .teams-page { background: linear-gradient(#050b2e, #1c2f7c); color: #fff; padding: 30px 5% 50px; min-height: 65vh; text-align: center; }
+  .teams-page h1 { margin: 0 0 16px; }
+  .add { display: inline-block; background: #ffc83d; color: #0a1433; text-decoration: none; font-weight: bold; padding: 12px 24px; border-radius: 6px; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 320px)); justify-content: center; gap: 24px; margin-top: 30px; }
+  .team-card { background: #fff; color: #0a1433; border-radius: 14px; border-top: 10px solid #ffc83d; padding: 22px; }
+  .team-photo { width: 100%; height: 180px; object-fit: contain; }
+  .captain { display: block; width: 150px; height: 150px; margin: 14px auto; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid #ffc83d; }
+  .team-card h2 { margin: 12px 0 4px; font-size: 28px; }
+  .short { display: inline-block; background: #0a1433; color: #ffc83d; padding: 4px 14px; border-radius: 20px; font-weight: bold; }
+  .delete { display: inline-block; background: #d91f3c; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 6px; }
+</style>
+
+<section class="teams-page">
+  <h1>IPL 2027 Teams</h1>
+  <a href="/teams/add" class="add">+ Add New Team</a>
+
+  <div class="team-grid">
+    {% for team in teams %}
+    <article class="team-card">
+      {% if team.logo %}
+        <img class="team-photo" src="{{ team.logo }}" alt="{{ team.team_name }}">
+      {% endif %}
+
+      <img class="captain"
+           src="{{ url_for('static', path='images/captains/' ~ (team.short_name|lower) ~ '.jpg') }}"
+           alt="{{ team.captain or team.team_name }}"
+           onerror="this.style.display='none'">
+
+      <h2>{{ team.team_name }}</h2>
+      <span class="short">{{ team.short_name }}</span>
+      <p>📍 {{ team.city or "City not added" }}</p>
+      <p><b>Captain:</b> {{ team.captain or "Not added" }}</p>
+      <a href="/teams/delete/{{ team.id }}" class="delete"
+         onclick="return confirm('Delete this team?')">Delete</a>
+    </article>
+    {% else %}
+    <p>No teams added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

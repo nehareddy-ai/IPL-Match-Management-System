@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IPL 2027 | IPL Manager{% endblock %}</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/style.css') }}">
+
+    <!-- BIG SIZE STYLE FOR ALL PAGES -->
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; font-size: 20px; background: #f4f6fb; }
+
+        .navbar {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: 16px; padding: 22px 5%; background: #0a1433;
+        }
+        .navbar .logo { color: #fff; font-size: 36px; font-weight: bold; }
+        .navbar nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .navbar nav a {
+            color: #fff; text-decoration: none; font-size: 22px; font-weight: bold;
+            padding: 12px 18px; border-radius: 6px;
+        }
+        .navbar nav a:hover { background: #ffc83d; color: #0a1433; }
+
+        main { min-height: 65vh; }
+        main h1 { font-size: 48px; }
+        main h2 { font-size: 34px; }
+        main p, main label { font-size: 20px; }
+
+        /* login and add forms */
+        main form { max-width: 520px; margin: 30px auto; padding: 0 16px; }
+        main input, main select {
+            display: block; width: 100%; box-sizing: border-box;
+            font-size: 20px; padding: 14px; margin: 8px 0 18px;
+        }
+        main button, main input[type="submit"] {
+            font-size: 20px; font-weight: bold; padding: 14px 30px; cursor: pointer;
+            background: #ffc83d; color: #0a1433; border: 0; border-radius: 6px;
+        }
+
+        /* teams, players and points tables */
+        main table { width: 90%; margin: 30px auto; border-collapse: collapse; background: #fff; }
+        main th, main td { font-size: 20px; padding: 16px; border: 1px solid #ccd; text-align: left; }
+        main th { background: #0a1433; color: #fff; }
+
+        footer { text-align: center; padding: 28px; font-size: 20px; background: #0a1433; color: #fff; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="logo">🏏 IPL MANAGER</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/teams">Teams</a>
+            <a href="/players">Players</a>
+            <a href="/matches">Matches</a>
+            <a href="/points-table">Points Table</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <!-- MAIN PAGE CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🏏 IPL 2027 | IPL Match Management System</p>
+        <p>Experience the excitement of cricket!</p>
+    </footer>
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="{{ url_for('static', path='js/script.js') }}"></script>
+
+</body>
+</html>

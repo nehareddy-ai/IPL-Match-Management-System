@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome to IPL Match Management System.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Teams</h2>
+            <p>Manage IPL teams.</p>
+            <a href="/teams">Manage Teams</a>
+        </div>
+
+        <div class="card">
+            <h2>Players</h2>
+            <p>Manage IPL players.</p>
+            <a href="/players">Manage Players</a>
+        </div>
+
+        <div class="card">
+            <h2>Matches</h2>
+            <p>Manage IPL matches.</p>
+            <a href="/matches">Manage Matches</a>
+        </div>
+
+        <div class="card">
+            <h2>Scores</h2>
+            <p>Manage match scores.</p>
+            <a href="/matches">Manage Scores</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

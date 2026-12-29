@@ -1,0 +1,203 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add IPL Match{% endblock %}
+
+{% block content %}
+
+<style>
+.add-match-page {
+    min-height: 800px;
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            rgba(5, 13, 36, 0.78),
+            rgba(5, 13, 36, 0.88)
+        ),
+        url("https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.add-match-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.add-match-card h1 {
+    text-align: center;
+    color: #102047;
+}
+
+.match-subtitle {
+    text-align: center;
+    color: #687386;
+    margin-bottom: 25px;
+}
+
+.match-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.add-match-card label {
+    display: block;
+    font-weight: bold;
+    color: #102047;
+    margin: 15px 0 7px;
+}
+
+.add-match-card input,
+.add-match-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd2df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.match-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-match-btn,
+.back-match-btn {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.save-match-btn {
+    background: #ffc83d;
+    color: #102047;
+}
+
+.back-match-btn {
+    background: #102047;
+    color: white;
+}
+
+.save-match-btn:hover {
+    background: #e5ae28;
+}
+
+.back-match-btn:hover {
+    background: #263d70;
+}
+
+@media(max-width: 550px) {
+    .add-match-card {
+        padding: 22px;
+    }
+
+    .match-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+
+<section class="add-match-page">
+
+    <div class="add-match-card">
+
+        <h1>🏏 Add New IPL Match</h1>
+
+        <p class="match-subtitle">
+            Schedule a new Indian Premier League match
+        </p>
+
+        <img
+            src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=85"
+            alt="Cricket Stadium"
+            class="match-photo"
+        >
+
+        <form action="/matches/add" method="POST">
+
+            <label>Match Number:</label>
+            <input
+                type="number"
+                name="match_number"
+                placeholder="Enter match number"
+                required
+            >
+
+            <label>Season:</label>
+            <input
+                type="number"
+                name="season"
+                value="2027"
+                required
+            >
+
+            <label>Team 1:</label>
+            <select name="team1_id" required>
+                <option value="">Select Team 1</option>
+                {% for team in teams %}
+                <option value="{{ team.id }}">
+                    {{ team.team_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Team 2:</label>
+            <select name="team2_id" required>
+                <option value="">Select Team 2</option>
+                {% for team in teams %}
+                <option value="{{ team.id }}">
+                    {{ team.team_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Match Date:</label>
+            <input
+                type="datetime-local"
+                name="match_date"
+                required
+            >
+
+            <label>Venue:</label>
+            <input
+                type="text"
+                name="venue"
+                placeholder="Enter stadium name"
+                required
+            >
+
+            <div class="match-buttons">
+
+                <button type="submit" class="save-match-btn">
+                    SAVE MATCH
+                </button>
+
+                <a href="/matches" class="back-match-btn">
+                    BACK TO MATCHES
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
